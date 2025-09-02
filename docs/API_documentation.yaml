@@ -1,0 +1,32 @@
+openapi: 3.0.3
+info:
+  title: Marketing Multi-Agent System Transport & Health
+  version: 0.1.0
+paths:
+  /rpc:
+    post:
+      summary: JSON-RPC over HTTP
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                jsonrpc: { type: string, example: "2.0" }
+                method: { type: string, example: "lead.classify" }
+                params: { type: object }
+                id: { oneOf: [{type: string}, {type: integer}] }
+      responses:
+        '200':
+          description: JSON-RPC response
+          content:
+            application/json:
+              schema:
+                type: object
+  /ws:
+    get:
+      summary: JSON-RPC over WebSocket (upgrade)
+      responses:
+        '101':
+          description: Protocol switch
